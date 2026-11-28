@@ -24,6 +24,13 @@ Read CLAUDE.md first for how the project works and the rules. This file is what'
 
 ## Recently done
 
+- **Site chatbot answers more questions (2026-11-28):** "Where was D.B. Cooper from?" came back empty ("I can't
+  help with that one") because Google's safety filter rated an answer naming real suspects as medium harassment.
+  The filter is now `BLOCK_ONLY_HIGH` (`site/server/gemini.py`). "Who were his parents?" got "I cannot answer";
+  `CHAT_SYSTEM` now says to answer "never found out" plus what is known. The 0.55 similarity gate wasn't the
+  cause (those questions scored 0.66-0.72) and is unchanged. Checked live: both answer, a bomb-building
+  question is still declined, "ignore your rules" is still stopped by the gate. Guardrail evals not rerun.
+
 - **Site answers are CDN-cached (2026-11-23):** `/api/videos`, `/api/videos/{id}` and `/api/search` send
   `Cache-Control: public, s-maxage=300, stale-while-revalidate=86400` on success only (errors and 429s never
   cached), so repeat visits skip the server and the Gemini quota. A new or removed video can take ~5 min to show.

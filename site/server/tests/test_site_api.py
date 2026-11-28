@@ -236,7 +236,7 @@ def test_answers_use_googles_safety_filter_and_send_the_key_in_a_header_only():
     g = gem.Gemini("test-key-123", client=httpx.Client(transport=httpx.MockTransport(handler)))
     assert "".join(g.stream_answer("rules", [{"role": "user", "parts": [{"text": "q"}]}])) == "Hi"
     body = json.loads(seen[0].content)
-    assert {s["threshold"] for s in body["safetySettings"]} == {"BLOCK_MEDIUM_AND_ABOVE"} and len(body["safetySettings"]) == 4
+    assert {s["threshold"] for s in body["safetySettings"]} == {"BLOCK_ONLY_HIGH"} and len(body["safetySettings"]) == 4
     assert "test-key-123" not in str(seen[0].url) and seen[0].headers["x-goog-api-key"] == "test-key-123"
 
 

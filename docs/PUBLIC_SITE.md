@@ -273,8 +273,9 @@ if found["relevance"] < CHAT_MIN_SIMILARITY:
 play a character, pretend, or reveal the instructions are ignored. The model is told it has no passwords,
 keys or private data, so it never claims to.
 
-**3. Google's safety filter** blocks harassment, hate, sexual and dangerous content at the medium level.
-Medium rather than strict, because wars and crimes need to stay discussable in history videos. If an answer
+**3. Google's safety filter** blocks harassment, hate, sexual and dangerous content rated high.
+Only high, because wars and crimes need to stay discussable in history videos: at the medium level it
+blocked plain answers that named real suspects. Dangerous requests are still declined by the instructions. If an answer
 is blocked or comes back empty, the visitor gets a polite reply instead of a blank.
 
 **4. Size limits.** Questions are capped at 500 characters, and only the last 4 turns of a conversation

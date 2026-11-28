@@ -16,9 +16,9 @@ BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 EMBED_MODEL = "gemini-embedding-001"  # same as backend/pipeline/embeddings.py
 DIMENSIONS = 768
 CHAT_MODEL = os.environ.get("GEMINI_CHAT_MODEL", "gemini-flash-lite-latest")
-# Google's own filter on top of the instructions. Medium, not low: the videos are history, and wars and
-# crimes must stay discussable.
-SAFETY = [{"category": c, "threshold": "BLOCK_MEDIUM_AND_ABOVE"} for c in (
+# Google's own filter on top of the instructions. Only high: the videos are true crime and war history, and
+# at medium it blocked plain answers that name real suspects ("Where was D.B. Cooper from?" rated harassment).
+SAFETY = [{"category": c, "threshold": "BLOCK_ONLY_HIGH"} for c in (
     "HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH", "HARM_CATEGORY_SEXUALLY_EXPLICIT",
     "HARM_CATEGORY_DANGEROUS_CONTENT")]
 
