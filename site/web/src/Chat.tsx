@@ -35,10 +35,12 @@ function shortName(title: string): string {
   return i > 0 && title.length - i > 4 ? title.slice(i + 3) : title;
 }
 
-/** Turns "[3:42]" into a button that jumps the video there, and "[Source: X]" into a link to that source. */
+/** Turns "[3:42]" into a button that jumps the video there, and "[Source: X]" into a link to that source.
+ *  Each source gets a chip only the first time an answer cites it. */
 function render(text: string, seek: (s: number) => void, sources: SourceLink[] = []): ReactNode[] {
   text = text.replace(/\*\*?([^*\n]+)\*\*?/g, "$1"); // drop Markdown bold/italic stars
   const out: ReactNode[] = [];
+  const cited = new Set<string>();
   const T = "\\d{1,2}:\\d{1,2}(?::\\d{2})?"; // Gemini sometimes writes "0:0"
   const re = new RegExp(`\\[(${T}(?:\\s*[,;]\\s*${T})*)\\]|\\[Source: ([^\\]]+)\\]`, "g");
   let last = 0;
@@ -56,8 +58,12 @@ function render(text: string, seek: (s: number) => void, sources: SourceLink[] =
       }
     } else {
       // "[Source: A; B]" can name more than one.
+      const before = out.length;
       for (const name of m[2].split(/\s*;\s*/)) {
         const src = findSource(name, sources);
+        const id = src ? src.url : name.toLowerCase();
+        if (cited.has(id)) continue;
+        cited.add(id);
         out.push(
           src ? (
             <a key={`${m.index}-${name}`} className="src" href={src.url} target="_blank" rel="noopener noreferrer" title={src.title}>
@@ -71,6 +77,9 @@ function render(text: string, seek: (s: number) => void, sources: SourceLink[] =
           ),
         );
       }
+      // A repeat citation leaves nothing behind, so drop the space before it ("fact [Source: X]." -> "fact.").
+      const prev = out[out.length - 1];
+      if (out.length === before && typeof prev === "string") out[out.length - 1] = prev.trimEnd();
     }
     last = m.index + m[0].length;
   }
