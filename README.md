@@ -87,6 +87,8 @@ Two ideas hold the pipeline together:
 
 ## The studio (local app)
 
+![Studio home page listing each video project and its progress](docs/studio_images/00-home.png)
+
 ### Starting a project
 
 Every video starts on the **New project** page ("Find a story"). I can type my own idea, which is saved
@@ -95,6 +97,8 @@ story** (a single event told as a narrative), **topic explained**, and **countdo
 creates the project and opens the Script step.
 
 ### 1. Script
+
+![Script step with the research brief, downloaded sources and the script editor](docs/studio_images/01-script.png)
 
 The Script step turns an idea into a narration script of about 1,550-1,650 words or roughly 8-9 minutes. The length of the generated video can be adjusted in the project settings page. The script section has
 two stages: a research brief, then the script.
@@ -199,6 +203,8 @@ converted to plain ASCII so the voice never stumbles on symbols.
 
 ### 2. Beats
 
+![Beats step listing each beat with its word range and length](docs/studio_images/02-beats.png)
+
 A beat is a short chunk of narration (2-13 words, about 1-3 seconds of speech) that gets **one picture**.
 Pictures that change every few seconds keep viewers watching.
 
@@ -215,6 +221,8 @@ Pictures that change every few seconds keep viewers watching.
 Beat edits keep the image prompts of every beat whose words didn't change, so fine-tuning is cheap.
 
 ### 3. Images
+
+![Images step with bulk upload and the ten batches of 24 images](docs/studio_images/03-images.png)
 
 #### Image prompts
 
@@ -251,6 +259,8 @@ into Flow first) and **Batches and images** (bulk upload, then each batch's prom
 
 ### 4. Voice
 
+![Voice step with the ElevenLabs voice preview and the finished voice-over](docs/studio_images/04-voice.png)
+
 The voice-over comes from **ElevenLabs** in its "with timestamps" mode, which returns the start and end time
 of every character it speaks (`voice.py`).
 
@@ -277,6 +287,8 @@ A short preview of the opening goes through the same trimming and speed-up, so i
 voice-over before I spend credits on the whole script.
 
 ### 5. Assemble
+
+![Assemble step with the rendered video and the vertical Short](docs/studio_images/05-assemble.png)
 
 Assemble turns the beats, word timings and pictures into the finished video with **FFmpeg**, and renders a
 vertical Short in the same run.
@@ -325,6 +337,8 @@ editors like Final Cut).
 
 ### 6. Publishing Pack
 
+![Publishing Pack with the suggested title, description and thumbnail prompt](docs/studio_images/06-publishing-pack.png)
+
 The Publishing Pack writes everything YouTube needs (`publish.py`):
 
 - **A suggested title**, following rules distilled from the top channels' biggest hits: 3-8 plain words,
@@ -343,6 +357,8 @@ The Publishing Pack writes everything YouTube needs (`publish.py`):
 
 ### 7. Post to Video Site
 
+![Post to Video Site step with the YouTube link, site title and summary](docs/studio_images/07-post-to-video-site.png)
+
 Once the video is on YouTube, this step posts it to the public site (`site_publish.py`):
 
 - **Title and summary** start as the pack's suggested title and the description's first paragraph.
@@ -353,6 +369,10 @@ Once the video is on YouTube, this step posts it to the public site (`site_publi
 - If the voice is re-recorded after posting, the step flags the site's copy as out of date.
 
 ## The public site
+
+| Library | Search | Video and chat |
+|---|---|---|
+| ![Public site home page with the search box and newest story](docs/public_site_images/01-library.png) | ![Search results, each video with its best matching moment](docs/public_site_images/02-search.png) | ![Video page with the chatbot answering with clickable timestamps](docs/public_site_images/03-video-and-chat.png) |
 
 **Stick Figure Viewer** (https://stick-figure-viewer.vercel.app) is the public home for every video the
 studio makes. It's a read-only site where anyone can:
